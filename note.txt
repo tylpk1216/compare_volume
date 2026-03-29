@@ -1,9 +1,11 @@
 ================================================================================
   SESSION NOTES — Song Volume Comparison Project
   Date: 2026-03-29
+  Total session duration: ~1 hr 15 min  (22:00 – 23:15 UTC+8)
 ================================================================================
 
 Q1. Build a tool to compare the volume of songs
+  Completed: 2026-03-29 22:00:01  |  Elapsed: ~(session start) → 22:00:01
 --------------------------------------------------------------------------------
 Request:
   Read spec.txt and build the tool as described. Songs are .m4a files inside
@@ -24,6 +26,7 @@ Outcome:
 
 
 Q2. Change the color of "05 Express Love Letter (Live)" to make it stand out
+  Completed: 2026-03-29 22:05:27  |  Elapsed: 5 min 26 sec
 --------------------------------------------------------------------------------
 Request:
   The color assigned to "05 Express Love Letter (Live)" was not good.
@@ -40,6 +43,8 @@ Outcome:
 
 
 Q3. Separate the vocal (people) sound and compare only that
+  Completed: 2026-03-29 22:26:12  |  Elapsed: 20 min 45 sec
+  (includes installing Demucs + PyTorch and downloading the 80 MB htdemucs model)
 --------------------------------------------------------------------------------
 Request:
   The comparison result did not match what the user heard with their ears.
@@ -61,6 +66,7 @@ Outcome:
 
 Q4. Find a better way to compare volume given that songs have pauses at
     different timestamps
+  Completed: 2026-03-29 22:41:55  |  Elapsed: 15 min 43 sec
 --------------------------------------------------------------------------------
 Request:
   Each song has pauses at different points, making a direct time-based
@@ -84,6 +90,7 @@ Outcome:
 
 
 Q5. Is "05 Express Love Letter (Live)" the smallest volume in the comparison?
+  Completed: ~2026-03-29 22:55  |  Elapsed: ~13 min (estimated, no separate commit)
 --------------------------------------------------------------------------------
 Request:
   Based on the analysis results, asked whether "05 Express Love Letter (Live)"
@@ -109,6 +116,7 @@ Answer:
 
 
 Q6. Generate a detailed report
+  Completed: 2026-03-29 23:09:20  |  Elapsed: ~14 min (estimated, from end of Q5)
 --------------------------------------------------------------------------------
 Request:
   Write a detailed report saved as report.txt.
@@ -125,11 +133,34 @@ Outcome:
 
 
 Q7. Create a note of every question in this session
+  Completed: 2026-03-29 23:15:14  |  Elapsed: 5 min 54 sec
 --------------------------------------------------------------------------------
 Request:
   Document all questions and answers from this session in note.txt.
 
 What was done:
   - Created this file (note.txt).
+  - Added elapsed time summary to this file (Q8).
+
+
+================================================================================
+  ELAPSED TIME SUMMARY
+================================================================================
+
+  Q1  Build volume comparison tool          ~(start) → 22:00:01
+  Q2  Change highlight color                          5 min 26 sec
+  Q3  Separate vocals (Demucs)                       20 min 45 sec  *
+  Q4  Distribution-based comparison                  15 min 43 sec
+  Q5  Check if track 05 is quietest              ~13 min (estimated)
+  Q6  Generate report.txt                        ~14 min (estimated)
+  Q7  Create note.txt                                 5 min 54 sec
+  Q8  Add elapsed times to note.txt                  (current task)
+      ---------------------------------------------------------------
+      Total (Q1–Q7)                          ~1 hr 15 min 13 sec
+
+  * Q3 was the longest task due to library installation (Demucs + PyTorch)
+    and downloading the 80 MB htdemucs model.
+  Note: Q5 and Q6 times are estimated — they share a 27 min 25 sec window
+  between the Q4 and Q6 commits with no intermediate commit for Q5.
 
 ================================================================================
