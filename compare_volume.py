@@ -37,12 +37,17 @@ def main():
         times, rms_db = compute_rms_over_time(path)
         results.append((name, times, rms_db))
 
+    HIGHLIGHT = "05 Express Love Letter (Live)"
+
     # Plot
     fig, ax = plt.subplots(figsize=(14, 7))
-    colors = cm.tab10(np.linspace(0, 1, len(results)))
+    colors = ["#aaaaaa", "#bbbbbb", None, "#cccccc", "#dddddd"]  # grey for others
 
     for (name, times, rms_db), color in zip(results, colors):
-        ax.plot(times, rms_db, label=name, color=color, linewidth=0.8, alpha=0.85)
+        if name == HIGHLIGHT:
+            ax.plot(times, rms_db, label=name, color="crimson", linewidth=2.2, alpha=1.0, zorder=5)
+        else:
+            ax.plot(times, rms_db, label=name, color=color, linewidth=0.8, alpha=0.5)
 
     ax.set_xlabel("Time (seconds)", fontsize=12)
     ax.set_ylabel("Volume (dBFS)", fontsize=12)
