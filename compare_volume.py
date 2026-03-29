@@ -9,6 +9,15 @@ from demucs.pretrained import get_model
 from demucs.apply import apply_model
 import matplotlib.pyplot as plt
 import matplotlib.patches as mpatches
+import matplotlib.font_manager as fm
+
+# Register and apply Chinese font (Microsoft JhengHei) if available
+_CHINESE_FONT_PATH = os.path.join(os.path.dirname(__file__), "msjh.ttc")
+if os.path.exists(_CHINESE_FONT_PATH):
+    fm.fontManager.addfont(_CHINESE_FONT_PATH)
+    _font_prop = fm.FontProperties(fname=_CHINESE_FONT_PATH)
+    plt.rcParams["font.family"] = _font_prop.get_name()
+    plt.rcParams["axes.unicode_minus"] = False  # prevent minus sign rendering issues
 
 # List of songs in the songs folder
 SONGS_FOLDER = "songs"
