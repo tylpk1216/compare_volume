@@ -1,0 +1,92 @@
+================================================================================
+  VOCAL VOLUME COMPARISON REPORT
+  Generated: 2026-03-29
+================================================================================
+
+1. PURPOSE
+----------
+Compare the vocal loudness of 5 songs to understand which tracks have louder
+or softer singing, independent of background instruments and pauses.
+
+
+2. SONGS ANALYZED
+-----------------
+  - 01 Suffering from Loving You.m4a
+  - 02 Disconnection.m4a
+  - 05 Express Love Letter (Live).m4a
+  - 07 Wall of Heart.m4a
+  - 09 The Horizon.m4a
+
+
+3. METHODOLOGY
+--------------
+Step 1 — Vocal Separation
+  Each song was processed through Meta's Demucs (model: htdemucs), a deep
+  neural network that separates audio into four stems: drums, bass, other,
+  and vocals. Only the vocals stem was kept for analysis.
+
+Step 2 — RMS Volume Calculation
+  The isolated vocal track was divided into short frames (frame size: 2048
+  samples, hop size: 512 samples) and the Root Mean Square (RMS) energy of
+  each frame was computed, then converted to dBFS (decibels relative to full
+  scale). dBFS values are always <= 0; values closer to 0 are louder.
+
+Step 3 — Silence Filtering
+  Frames below -40 dBFS were classified as silence/pauses and excluded from
+  the statistical analysis. This ensures that songs with more pauses are not
+  unfairly penalized in the comparison.
+
+Step 4 — Statistical Summary & Visualization
+  The distribution of active (non-silent) vocal frames was summarized using
+  median, mean, 25th percentile (p25), and 75th percentile (p75). A two-panel
+  chart was produced:
+    - Top panel: Violin + box plot showing the loudness distribution per song
+    - Bottom panel: Time-series of vocal volume for temporal reference
+
+
+4. RESULTS
+----------
+Songs ranked from quietest to loudest by median vocal volume:
+
+  Rank  Song                                Median    Mean     p25      p75
+  ----  ----------------------------------  -------  -------  -------  -------
+   1    01 Suffering from Loving You        -13.23   -14.42   -18.68    -8.22
+   2    09 The Horizon                      -13.13   -15.75   -20.98    -9.22
+   3    05 Express Love Letter (Live)       -11.77   -13.75   -17.29    -7.63
+   4    02 Disconnection                    -11.29   -13.58   -17.58    -6.91
+   5    07 Wall of Heart                    -10.96   -12.93   -16.90    -6.92
+
+  All values are in dBFS. Higher (less negative) = louder.
+
+  Key observations:
+
+  - 07 Wall of Heart is the loudest track overall (median -10.96 dBFS).
+  - 01 Suffering from Loving You is the quietest track (median -13.23 dBFS).
+  - 05 Express Love Letter (Live) ranks 3rd out of 5 — it sits in the middle
+    of the range and is NOT the quietest track.
+  - The spread between the loudest and quietest median is ~2.3 dB, which is
+    perceptible but not a large difference.
+  - 09 The Horizon has the widest p25-to-p75 range (11.76 dB), suggesting
+    more dynamic variation in its vocals.
+  - 07 Wall of Heart and 02 Disconnection have very similar p75 values
+    (-6.92 and -6.91 dBFS), meaning their loudest vocal moments are nearly
+    identical in intensity.
+
+
+5. OUTPUT FILES
+---------------
+  - compare_volume.py     : Python script used to run the analysis
+  - volume_comparison.png : Two-panel chart (distribution + time-series)
+  - report.txt            : This report
+
+
+6. TOOLS & LIBRARIES
+--------------------
+  - Python 3.14
+  - demucs 4.0.1 (htdemucs model) — vocal source separation
+  - librosa 0.11.0           — audio loading and RMS analysis
+  - matplotlib 3.10.8        — chart generation
+  - static-ffmpeg 3.0        — .m4a file decoding support
+  - torch 2.11.0             — deep learning backend for Demucs
+
+================================================================================
